@@ -12,3 +12,30 @@
 
 
 
+// ================================================================
+// *    Bouncer (Adding/Deleting Projects)
+// ================================================================
+// #region
+
+function requireAuth(request, response, next) {
+	if (request.session && request.session.isAdmin) {
+		return next();
+	}
+
+	return response.status(401).json({ error: 'Unauthorized' });
+}
+
+// #endregion
+// ! ==== Bouncer =================================================
+
+
+
+// ================================================================
+// *    Export
+// ================================================================
+// #region
+
+module.exports = requireAuth;
+
+// #endregion
+// ! == Export ====================================================

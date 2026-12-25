@@ -17,6 +17,7 @@
 // ================================================================
 // #region
 
+// Imports dotenv module and loads .env file contents into process.env
 require('dotenv').config();
 
 const express     = require('express');
@@ -37,13 +38,13 @@ const publicDirectory = path.join(__dirname, '..', 'public');
 // ================================================================
 // #region
 
-// Compress client-server communications
+// Compresses client-server communications
 app.use(compression());
 
-// Parse incoming JSON requests for API routes (projects/auth/contact)
+// Parses incoming JSON requests for API routes (projects/auth/contact)
 app.use(express.json());
 
-// Serve the static website files from public/
+// Serves the static website files from public/
 app.use(express.static(publicDirectory));
 
 // #endregion
@@ -60,8 +61,8 @@ app.use(express.static(publicDirectory));
 // *  Pages
 // --------------------------------
 
-app.get('/', (req, res) => {
-	res.sendFile(path.join(publicDirectory, 'index.html'));
+app.get('/', (request, response) => {
+	response.sendFile(path.join(publicDirectory, 'index.html'));
 });
 
 // ! -- Pages ---------------------
@@ -71,7 +72,17 @@ app.get('/', (req, res) => {
 // *  API Routes
 // --------------------------------
 
-// TODO: Mount /api/contact, /api/auth, and /api/projects routes here
+// /api/contact
+const contactRoutes = require('./routes/contact');
+app.use('/api/contact', contactRoutes);
+
+// /api/projects routes
+// const authRoutes = require('./routes/auth');
+// app.use('/api/auth', authRoutes);
+
+// /api/projects
+// const projectsRoutes = require('./routes/projects');
+// app.use('/api/projects', projectsRoutes);
 
 // ! -- API Routes ----------------
 
