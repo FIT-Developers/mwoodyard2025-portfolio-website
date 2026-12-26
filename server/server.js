@@ -76,7 +76,7 @@ app.get('/', (request, response) => {
 const contactRoutes = require('./routes/contact');
 app.use('/api/contact', contactRoutes);
 
-// /api/projects routes
+// /api/auth
 // const authRoutes = require('./routes/auth');
 // app.use('/api/auth', authRoutes);
 
