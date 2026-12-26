@@ -32,7 +32,7 @@ I mapped out the folder structure in draw.io before writing code so the frontend
 
 <img src="Portfolio Project Structure.drawio.svg" alt="Portfolio Project Structure">
 
-<!-- Portfolio Sreenshots -->
+<!-- Portfolio Screenshots -->
 <!-- TODO: Add screenshots -->
 ## Screenshots
 Screenshots will be added once the main layout and admin dashboard are built.
