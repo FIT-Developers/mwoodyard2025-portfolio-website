@@ -11,8 +11,9 @@
 // ! -- Information -----------------------------------------------
 
 
+
 // ================================================================
-// *    Variables
+// *    Global Variables
 // ================================================================
 // #region
 
@@ -20,7 +21,8 @@ const express = require('express');
 const router  = express.Router();
 
 // #endregion
-// ! == Variables =================================================
+// ! == Global Variables ==========================================
+
 
 
 // ================================================================
@@ -29,7 +31,7 @@ const router  = express.Router();
 // #region
 
 router.post('/', async (request, response) => {
-	// Destructure name, email, and message from req.body
+	// Destructure name, email, and message from request.body
 	const { name, email, message } = request.body;
 
 	// Validate name, email, message
@@ -76,11 +78,11 @@ router.post('/', async (request, response) => {
 
 
 // ================================================================
-// *    Export
+// *    Module Export
 // ================================================================
 // #region
 
 module.exports = router;
 
 // #endregion
-// ! == Export ====================================================
+// ! == Module Export =============================================
